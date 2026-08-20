@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro de Examen Global: Instalaciones Complementarias y Auxiliares (100 Preguntas)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #004d40;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #004d40;
+            margin: 0;
+            font-size: 22px;
+        }
+        #cronometro {
+            background-color: #e0f2f1;
+            color: #004d40;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            border: 1px solid #00796b;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            border-radius: 6px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .justificacion {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e0f2f1;
+            border-left: 4px solid #00796b;
+            font-size: 14px;
+            color: #004d40;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            background-color: #00796b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #004d40;
+        }
+        button.btn-reset {
+            background-color: #c62828;
+        }
+        button.btn-reset:hover {
+            background-color: #8e0000;
+        }
+        #resultado {
+            background-color: #e0f2f1;
+            border: 2px solid #00796b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            color: #004d40;
+            display: none;
+        }
+        #resultado h3 {
+            margin-top: 0;
+            color: #004d40;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .stat-item span {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
+        }
+        .stat-aciertos { color: #2e7d32; }
+        .stat-fallos { color: #c62828; }
+        .stat-blanco { color: #f57f17; }
+        
+        .correct {
+            border: 1px solid #2e7d32;
+            background-color: #e8f5e9;
+        }
+        .incorrect {
+            border: 1px solid #c62828;
+            background-color: #ffebee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-flex">
+        <h1>Simulacro de Examen Global (100 Preguntas)</h1>
+        <div id="cronometro">⏱️ 00:00</div>
+    </div>
+    
+    <form id="quizForm">
+        <!-- P1 -->
+        <div class="question" data-answer="c" id="q1">
+            <p>1. ¿Qué porcentaje aproximado de los ingresos del hotel representa el servicio de restauración?</p>
+            <div class="options">
+                <label><input type="radio" name="p1" value="a"> a) 20%</label>
+                <label><input type="radio" name="p1" value="b"> b) 30%</label>
+                <label><input type="radio" name="p1" value="c"> c) 40%</label>
+                <label><input type="radio" name="p1" value="d"> d) 50%</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La restauración representa un ingreso de alrededor del 40% de los ingresos del hotel.</div>
+        </div>
+
+        <!-- P2 -->
+        <div class="question" data-answer="b" id="q2">
+            <p>2. El servicio básico principal que ofrece un hotel es:</p>
+            <div class="options">
+                <label><input type="radio" name="p2" value="a"> a) La restauración.</label>
+                <label><input type="radio" name="p2" value="b"> b) El alojamiento.</label>
+                <label><input type="radio" name="p2" value="c"> c) El alquiler de salones.</label>
+                <label><input type="radio" name="p2" value="d"> d) El spa y bienestar.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El servicio básico e imprescriptible de un hotel es el alojamiento.</div>
+        </div>
+
+        <!-- P3 -->
+        <div class="question" data-answer="c" id="q3">
+            <p>3. ¿Qué departamento del hotel coordina a diario las operaciones de restaurante, cocina, bar y servicio de habitaciones?</p>
+            <div class="options">
+                <label><input type="radio" name="p3" value="a"> a) Departamento de Recepción.</label>
+                <label><input type="radio" name="p3" value="b"> b) Departamento de Pisos.</label>
+                <label><input type="radio" name="p3" value="c"> c) Departamento de Alimentos y Bebidas (F&B).</label>
+                <label><input type="radio" name="p3" value="d"> d) Departamento Comercial.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El departamento de Alimentos y Bebidas (F&B) coordina el restaurante, cocina, bar y room service.</div>
+        </div>
+
+        <!-- P4 -->
+        <div class="question" data-answer="b" id="q4">
+            <p>4. ¿Cuál de los siguientes departamentos cuenta con un número de empleados comparativamente tan amplio como el de F&B?</p>
+            <div class="options">
+                <label><input type="radio" name="p4" value="a"> a) Departamento de Contabilidad.</label>
+                <label><input type="radio" name="p4" value="b"> b) Departamento de Pisos.</label>
+                <label><input type="radio" name="p4" value="c"> c) Departamento de Marketing.</label>
+                <label><input type="radio" name="p4" value="d"> d) Departamento de Animación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El departamento de F&B, al igual que el departamento de pisos, dispone de un gran número de empleados.</div>
+        </div>
+
+        <!-- P5 -->
+        <div class="question" data-answer="b" id="q5">
+            <p>5. En la clasificación por su instalación, ¿qué caracteriza a un restaurante buffet?</p>
+            <div class="options">
+                <label><input type="radio" name="p5" value="a"> a) Es exclusivo para comidas de gala nocturnas.</label>
+                <label><input type="radio" name="p5" value="b"> b) El cliente se sirve directamente la comida dispuesta en una mesa.</label>
+                <label><input type="radio" name="p5" value="c"> c) Requiere siempre la comanda escrita por el sumiller.</label>
+                <label><input type="radio" name="p5" value="d"> d) Solo ofrece comida rápida tipo hamburguesas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En el buffet el cliente se sirve él mismo la comida expuesta en una mesa.</div>
+        </div>
+
+        <!-- P6 -->
+        <div class="question" data-answer="c" id="q6">
+            <p>6. Los restaurantes especializados en comida vegetariana u oriental se clasifican dentro de:</p>
+            <div class="options">
+                <label><input type="radio" name="p6" value="a"> a) Restaurantes de comida rápida.</label>
+                <label><input type="radio" name="p6" value="b"> b) Cafeterías.</label>
+                <label><input type="radio" name="p6" value="c"> c) Restaurantes temáticos.</label>
+                <label><input type="radio" name="p6" value="d"> d) Restaurantes regionales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los restaurantes temáticos se especializan en tipos de cocina concretos como la vegetariana u oriental.</div>
+        </div>
+
+        <!-- P7 -->
+        <div class="question" data-answer="b" id="q7">
+            <p>7. ¿Cuál es una característica de los restaurantes de comida rápida o fast food en los hoteles?</p>
+            <div class="options">
+                <label><input type="radio" name="p7" value="a"> a) Son muy habituales en la mayoría de hoteles urbanos.</label>
+                <label><input type="radio" name="p7" value="b"> b) Son informales y sirven alimentos simples como hamburguesas.</label>
+                <label><input type="radio" name="p7" value="c"> c) Requieren un sumiller en plantilla.</label>
+                <label><input type="radio" name="p7" value="d"> d) Abren exclusivamente en horario de desayuno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los restaurantes de fast food son informales con comida rápida y simple (ej. hamburguesas) y no son muy habituales.</div>
+        </div>
+
+        <!-- P8 -->
+        <div class="question" data-answer="b" id="q8">
+            <p>8. Las cafeterías de los hoteles se caracterizan por ofrecer:</p>
+            <div class="options">
+                <label><input type="radio" name="p8" value="a"> a) Únicamente bebidas calientes sin alcohol.</label>
+                <label><input type="radio" name="p8" value="b"> b) Platos fríos o calientes simples y bebidas alcohólicas y no alcohólicas.</label>
+                <label><input type="radio" name="p8" value="c"> c) Menús degustación de alta cocina internacional.</label>
+                <label><input type="radio" name="p8" value="d"> d) Exclusivamente servicio a domicilio fuera del hotel.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Ofrecen platos fríos/calientes simples y bebidas alcohólicas y no alcohólicas.</div>
+        </div>
+
+        <!-- P9 -->
+        <div class="question" data-answer="b" id="q9">
+            <p>9. ¿Cuándo suele abrir el bar principal situado en la zona noble del hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p9" value="a"> a) A las 6:00 a.m. para abrir el desayuno.</label>
+                <label><input type="radio" name="p9" value="b"> b) Cuando finaliza el horario de desayuno.</label>
+                <label><input type="radio" name="p9" value="c"> c) A medianoche al cerrar la discoteca.</label>
+                <label><input type="radio" name="p9" value="d"> d) Solo durante los fines de semana.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El bar principal en la zona noble abre habitualmente al finalizar el horario de desayuno.</div>
+        </div>
+
+        <!-- P10 -->
+        <div class="question" data-answer="c" id="q10">
+            <p>10. El establecimiento de bebidas pensado para el cliente que desea tomar una copa en un ambiente relajante se denomina:</p>
+            <div class="options">
+                <label><input type="radio" name="p10" value="a"> a) Kiosco-bar.</label>
+                <label><input type="radio" name="p10" value="b"> b) Bar piscina.</label>
+                <label><input type="radio" name="p10" value="c"> c) Piano - bar.</label>
+                <label><input type="radio" name="p10" value="d"> d) Discoteca.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El piano-bar se orienta al cliente que busca tomar una copa en un ambiente relajante.</div>
+        </div>
+
+        <!-- P11 -->
+        <div class="question" data-answer="b" id="q11">
+            <p>11. ¿Dónde son especialmente habituales los bares piscina?</p>
+            <div class="options">
+                <label><input type="radio" name="p11" value="a"> a) En hoteles de centro de ciudad y negocios.</label>
+                <label><input type="radio" name="p11" value="b"> b) En resorts o hoteles vacacionales.</label>
+                <label><input type="radio" name="p11" value="c"> c) En albergues de montaña sin piscina.</label>
+                <label><input type="radio" name="p11" value="d"> d) En hoteles de 1 estrella de interior.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El bar piscina es propio de resorts y hoteles vacacionales.</div>
+        </div>
+
+        <!-- P12 -->
+        <div class="question" data-answer="b" id="q12">
+            <p>12. En hoteles de cliente familiar, ¿qué horario especial puede tener la discoteca?</p>
+            <div class="options">
+                <label><input type="radio" name="p12" value="a"> a) De 6:00 a 10:00 de la mañana.</label>
+                <label><input type="radio" name="p12" value="b"> b) Horario por la tarde para adolescentes.</label>
+                <label><input type="radio" name="p12" value="c"> c) Cerrado todos los días laborables.</label>
+                <label><input type="radio" name="p12" value="d"> d) Solo horario nocturno para mayores de 65 años.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En hoteles familiares, la discoteca puede abrir por la tarde para los adolescentes.</div>
+        </div>
+
+        <!-- P13 -->
+        <div class="question" data-answer="b" id="q13">
+            <p>13. ¿Qué ofrece un kiosco-bar ubicado en la zona de recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p13" value="a"> a) Comidas complejas de tres platos.</label>
+                <label><input type="radio" name="p13" value="b"> b) Exclusivamente bebidas.</label>
+                <label><input type="radio" name="p13" value="c"> c) Servicio de lavandería express.</label>
+                <label><input type="radio" name="p13" value="d"> d) Alquiler de coches y excursiones.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El kiosco-bar situado en recepción ofrece únicamente bebidas.</div>
+        </div>
+
+        <!-- P14 -->
+        <div class="question" data-answer="b" id="q14">
+            <p>14. La clasificación de A&B "Por la forma de ofrecer los alimentos" incluye:</p>
+            <div class="options">
+                <label><input type="radio" name="p14" value="a"> a) Regional, Nacional e Internacional.</label>
+                <label><input type="radio" name="p14" value="b"> b) Menú fijo, A la carta y Buffet/bufé.</label>
+                <label><input type="radio" name="p14" value="c"> c) Fast food, Cafetería y Kiosco.</label>
+                <label><input type="radio" name="p14" value="d"> d) Cocina central, Partida y Brigada.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Por la forma de ofrecer los alimentos se clasifica en: Menú fijo, A la carta y Buffet/bufé.</div>
+        </div>
+
+        <!-- P15 -->
+        <div class="question" data-answer="b" id="q15">
+            <p>15. La clasificación "Por el tipo de cocina" contempla las categorías:</p>
+            <div class="options">
+                <label><input type="radio" name="p15" value="a"> a) Fría, Caliente y Templada.</label>
+                <label><input type="radio" name="p15" value="b"> b) Regional, Nacional e Internacional.</label>
+                <label><input type="radio" name="p15" value="c"> c) A la carta, Menú del día y Banquete.</label>
+                <label><input type="radio" name="p15" value="d"> d) Orgánica, Vegetariana y Vegana.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Por el tipo de cocina se clasifica en: Regional, Nacional e Internacional.</div>
+        </div>
+
+        <!-- P16 -->
+        <div class="question" data-answer="d" id="q16">
+            <p>16. El servicio de room service se ofrece obligatoriamente como estándar de calidad en hoteles de categoría:</p>
+            <div class="options">
+                <label><input type="radio" name="p16" value="a"> a) 1 estrella o superior.</label>
+                <label><input type="radio" name="p16" value="b"> b) 2 estrellas o superior.</label>
+                <label><input type="radio" name="p16" value="c"> c) 3 estrellas o superior.</label>
+                <label><input type="radio" name="p16" value="d"> d) 4 estrellas o superior.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El servicio de room service se ofrece en hoteles de 4 estrellas o superiores.</div>
+        </div>
+
+        <!-- P17 -->
+        <div class="question" data-answer="b" id="q17">
+            <p>17. Económicamente, el servicio de room service destaca por:</p>
+            <div class="options">
+                <label><input type="radio" name="p17" value="a"> a) Generar la mayor parte de los beneficios netos del hotel.</label>
+                <label><input type="radio" name="p17" value="b"> b) No producir un gran beneficio económico, pero sí una buena imagen.</label>
+                <label><input type="radio" name="p17" value="c"> c) Ser un servicio totalmente gratuito para todos los clientes.</label>
+                <label><input type="radio" name="p17" value="d"> d) Reducir los costes de personal nocturno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> No aporta un gran beneficio económico, pero sí aporta una excelente imagen de servicio al hotel.</div>
+        </div>
+
+        <!-- P18 -->
+        <div class="question" data-answer="c" id="q18">
+            <p>18. En el desarrollo del servicio de habitaciones, tras llegar a la puerta de la habitación el camarero debe:</p>
+            <div class="options">
+                <label><input type="radio" name="p18" value="a"> a) Entrar directamente utilizando la llave maestra.</label>
+                <label><input type="radio" name="p18" value="b"> b) Dejar la bandeja en el suelo del pasillo y retirarse.</label>
+                <label><input type="radio" name="p18" value="c"> c) Llamar, anunciarse como servicio de habitaciones y esperar contestación.</label>
+                <label><input type="radio" name="p18" value="d"> d) Pedir al cliente que baje a recepción a recoger su bandeja.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El camarero debe llamar, anunciarse como servicio de habitaciones y esperar respuesta.</div>
+        </div>
+
+        <!-- P19 -->
+        <div class="question" data-answer="c" id="q19">
+            <p>19. ¿Cuál de los siguientes se considera un error en el room service según el manual?</p>
+            <div class="options">
+                <label><input type="radio" name="p19" value="a"> a) Servir agua embotellada.</label>
+                <label><input type="radio" name="p19" value="b"> b) Destapar la bandeja al colocar el servicio.</label>
+                <label><input type="radio" name="p19" value="c"> c) Que lo solicitado por el cliente no coincida con lo entregado.</label>
+                <label><input type="radio" name="p19" value="d"> d) Preguntar al cliente si todo está de su agrado.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Entregar algo distinto a lo pedido por fallo al tomar la comanda es un error de servicio.</div>
+        </div>
+
+        <!-- P20 -->
+        <div class="question" data-answer="b" id="q20">
+            <p>20. La estructura organizativa del departamento de restauración es básicamente:</p>
+            <div class="options">
+                <label><input type="radio" name="p20" value="a"> a) Horizontal y circular.</label>
+                <label><input type="radio" name="p20" value="b"> b) Vertical, encabezada por el maître o jefe de sala.</label>
+                <label><input type="radio" name="p20" value="c"> c) Autónoma sin supervisión.</label>
+                <label><input type="radio" name="p20" value="d"> d) Dependiente exclusivamente del jardinero.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Es una organización vertical con el maître/jefe de sala a la cabeza.</div>
+        </div>
+
+        <!-- P21 -->
+        <div class="question" data-answer="b" id="q21">
+            <p>21. ¿Quién realiza las funciones del maître cuando este no se encuentra presente?</p>
+            <div class="options">
+                <label><input type="radio" name="p21" value="a"> a) El jefe de economato.</label>
+                <label><input type="radio" name="p21" value="b"> b) El segundo maître.</label>
+                <label><input type="radio" name="p21" value="c"> c) El camarero de barra.</label>
+                <label><input type="radio" name="p21" value="d"> d) El jefe de mantenimiento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El segundo maître realiza las funciones del maître en su ausencia.</div>
+        </div>
+
+        <!-- P22 -->
+        <div class="question" data-answer="b" id="q22">
+            <p>22. El responsable de la venta y servicio de bebidas de un grupo de mesas (rango) en el restaurante es:</p>
+            <div class="options">
+                <label><input type="radio" name="p22" value="a"> a) El sumiller.</label>
+                <label><input type="radio" name="p22" value="b"> b) El jefe de rango.</label>
+                <label><input type="radio" name="p22" value="c"> c) El ayudante de cocina.</label>
+                <label><input type="radio" name="p22" value="d"> d) El recepcionista de turno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El jefe de rango se ocupa del servicio y venta de bebidas al conjunto de mesas a su cargo.</div>
+        </div>
+
+        <!-- P23 -->
+        <div class="question" data-answer="b" id="q23">
+            <p>23. El término sommelier es de origen francés y designa a la persona encargada de:</p>
+            <div class="options">
+                <label><input type="radio" name="p23" value="a"> a) Limpiar los utensilios de cocina.</label>
+                <label><input type="radio" name="p23" value="b"> b) La compra, recomendación y toma de nota de vinos.</label>
+                <label><input type="radio" name="p23" value="c"> c) Reparar los aparatos de calefacción.</label>
+                <label><input type="radio" name="p23" value="d"> d) Supervisar el trabajo del servicio de botones.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El sumiller (sommelier) se encarga de la compra, recomendación y comanda de vinos.</div>
+        </div>
+
+        <!-- P24 -->
+        <div class="question" data-answer="a" id="q24">
+            <p>24. Los camareros y ayudantes dentro de la brigada de restaurante dependen directamente del:</p>
+            <div class="options">
+                <label><input type="radio" name="p24" value="a"> a) Jefe de rango.</label>
+                <label><input type="radio" name="p24" value="b"> b) Jefe de economato.</label>
+                <label><input type="radio" name="p24" value="c"> c) Jefe de recepción.</label>
+                <label><input type="radio" name="p24" value="d"> d) Director general.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Camareros y ayudantes dependen directamente del jefe de rango.</div>
+        </div>
+
+        <!-- P25 -->
+        <div class="question" data-answer="b" id="q25">
+            <p>25. El objetivo principal del departamento de cocina es:</p>
+            <div class="options">
+                <label><input type="radio" name="p25" value="a"> a) Ofrecer el servicio de lavandería de manteles.</label>
+                <label><input type="radio" name="p25" value="b"> b) Ofrecer la máxima calidad de los productos al mejor precio.</label>
+                <label><input type="radio" name="p25" value="c"> c) Facturar directamente las estancias de los clientes.</label>
+                <label><input type="radio" name="p25" value="d"> d) Diseñar los folletos publicitarios del hotel.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La cocina busca ofrecer la máxima calidad de productos al mejor precio.</div>
+        </div>
+
+        <!-- P26 -->
+        <div class="question" data-answer="b" id="q26">
+            <p>26. El área dentro de F&B encargada del almacén y control de víveres se denomina:</p>
+            <div class="options">
+                <label><input type="radio" name="p26" value="a"> a) Partida.</label>
+                <label><input type="radio" name="p26" value="b"> b) Economato.</label>
+                <label><input type="radio" name="p26" value="c"> c) Office.</label>
+                <label><input type="radio" name="p26" value="d"> d) Solárium.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El economato es el área encargada del almacén y control de víveres.</div>
+        </div>
+
+        <!-- P27 -->
+        <div class="question" data-answer="b" id="q27">
+            <p>27. ¿Quiénes se encargan conjuntamente de seleccionar los alimentos necesarios y gestionar las compras?</p>
+            <div class="options">
+                <label><input type="radio" name="p27" value="a"> a) El maître y el recepcionista.</label>
+                <label><input type="radio" name="p27" value="b"> b) El jefe de economato y el jefe de cocina.</label>
+                <label><input type="radio" name="p27" value="c"> c) El jefe de mantenimiento y el gobernante.</label>
+                <label><input type="radio" name="p27" value="d"> d) El director y el cliente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El jefe de economato y el de cocina seleccionan víveres y gestionan las compras.</div>
+        </div>
+
+        <!-- P28 -->
+        <div class="question" data-answer="a" id="q28">
+            <p>28. En hoteles con varios restaurantes, la cocina donde se prepara la comida del restaurante principal y se da soporte al resto se llama:</p>
+            <div class="options">
+                <label><input type="radio" name="p28" value="a"> a) Cocina central.</label>
+                <label><input type="radio" name="p28" value="b"> b) Partida de fríos.</label>
+                <label><input type="radio" name="p28" value="c"> c) Economato auxiliar.</label>
+                <label><input type="radio" name="p28" value="d"> d) Cocina satélite.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La cocina central prepara la comida del restaurante principal y da soporte al resto.</div>
+        </div>
+
+        <!-- P29 -->
+        <div class="question" data-answer="b" id="q29">
+            <p>29. Las secciones especializadas dentro de la cocina (ej. pescados) reciben el nombre de:</p>
+            <div class="options">
+                <label><input type="radio" name="p29" value="a"> a) Rangos.</label>
+                <label><input type="radio" name="p29" value="b"> b) Partidas.</label>
+                <label><input type="radio" name="p29" value="c"> c) Comandas.</label>
+                <label><input type="radio" name="p29" value="d"> d) Brigadas de sala.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las partidas son las secciones especializadas de la cocina.</div>
+        </div>
+
+        <!-- P30 -->
+        <div class="question" data-answer="b" id="q30">
+            <p>30. La organización de tareas en la cocina donde cada empleado tiene definida su misión se denomina:</p>
+            <div class="options">
+                <label><input type="radio" name="p30" value="a"> a) Cuadro de mando.</label>
+                <label><input type="radio" name="p30" value="b"> b) Brigada de cocina.</label>
+                <label><input type="radio" name="p30" value="c"> c) Orden de servicio.</label>
+                <label><input type="radio" name="p30" value="d"> d) Rango de trabajo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La brigada de cocina es la estructura donde cada empleado tiene definida su función.</div>
+        </div>
+
+        <!-- P31 -->
+        <div class="question" data-answer="b" id="q31">
+            <p>31. La nota que toma el camarero o maître con los platos solicitados por el cliente para la cocina se llama:</p>
+            <div class="options">
+                <label><input type="radio" name="p31" value="a"> a) Albarán.</label>
+                <label><input type="radio" name="p31" value="b"> b) Comanda.</label>
+                <label><input type="radio" name="p31" value="c"> c) Factura.</label>
+                <label><input type="radio" name="p31" value="d"> d) Check-in.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La comanda es la nota de pedido tomada al cliente para trasladar a cocina.</div>
+        </div>
+
+        <!-- P32 -->
+        <div class="question" data-answer="b" id="q32">
+            <p>32. El máximo responsable de la cocina, encargado de coordinar todo el trabajo, es el:</p>
+            <div class="options">
+                <label><input type="radio" name="p32" value="a"> a) Director de F&B.</label>
+                <label><input type="radio" name="p32" value="b"> b) Jefe de cocina.</label>
+                <label><input type="radio" name="p32" value="c"> c) Sumiller.</label>
+                <label><input type="radio" name="p32" value="d"> d) Jefe de economato.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El jefe de cocina es el máximo responsable de coordinar el trabajo en cocina.</div>
+        </div>
+
+        <!-- P33 -->
+        <div class="question" data-answer="b" id="q33">
+            <p>33. ¿Qué departamento gestiona la venta de salones y banquetes en hoteles con un gran volumen de eventos?</p>
+            <div class="options">
+                <label><input type="radio" name="p33" value="a"> a) Departamento de Pisos.</label>
+                <label><input type="radio" name="p33" value="b"> b) Departamento de Eventos.</label>
+                <label><input type="radio" name="p33" value="c"> c) Departamento de Mantenimiento.</label>
+                <label><input type="radio" name="p33" value="d"> d) Departamento de Compras.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El departamento de eventos gestiona y vende los salones y banquetes.</div>
+        </div>
+
+        <!-- P34 -->
+        <div class="question" data-answer="b" id="q34">
+            <p>34. ¿Qué documento interno se envía a cocina, restaurante y limpieza cuando se vende un salón o banquete?</p>
+            <div class="options">
+                <label><input type="radio" name="p34" value="a"> a) Parte de averías.</label>
+                <label><input type="radio" name="p34" value="b"> b) Orden de servicio.</label>
+                <label><input type="radio" name="p34" value="c"> c) Comanda de restaurante.</label>
+                <label><input type="radio" name="p34" value="d"> d) Contrato de trabajo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La orden de servicio se distribuye a cocina, restaurante y limpieza tras vender un evento.</div>
+        </div>
+
+        <!-- P35 -->
+        <div class="question" data-answer="b" id="q35">
+            <p>35. La orden de servicio debe incluir datos como:</p>
+            <div class="options">
+                <label><input type="radio" name="p35" value="a"> a) El salario de los camareros contratados.</label>
+                <label><input type="radio" name="p35" value="b"> b) Fecha, hora, salón, nº de personas, tipo de evento y menú.</label>
+                <label><input type="radio" name="p35" value="c"> c) El consumo de electricidad del edificio.</label>
+                <label><input type="radio" name="p35" value="d"> d) La marca de los productos de limpieza.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Recoge fecha, horas, salón, nº de personas, tipo de evento, catering y menú.</div>
+        </div>
+
+        <!-- P36 -->
+        <div class="question" data-answer="c" id="q36">
+            <p>36. El alquiler de salones y banquetes representa para el hotel un ingreso extra que se caracteriza por:</p>
+            <div class="options">
+                <label><input type="radio" name="p36" value="a"> a) Estar 100% vinculado a clientes alojados.</label>
+                <label><input type="radio" name="p36" value="b"> b) Generar costes impredecibles.</label>
+                <label><input type="radio" name="p36" value="c"> c) Tener costes menores al estar el precio y menú cerrados de antemano.</label>
+                <label><input type="radio" name="p36" value="d"> d) Estar prohibido para clientes no alojados.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Posee costes menores y margen controlado al estar todo pactado y cerrado previamente.</div>
+        </div>
+
+        <!-- P37 -->
+        <div class="question" data-answer="c" id="q37">
+            <p>37. ¿A quiénes se puede ofrecer el alquiler de salones para eventos?</p>
+            <div class="options">
+                <label><input type="radio" name="p37" value="a"> a) Únicamente a clientes alojados en la suite presidencial.</label>
+                <label><input type="radio" name="p37" value="b"> b) Exclusivamente a organismos públicos.</label>
+                <label><input type="radio" name="p37" value="c"> c) Tanto a clientes alojados como a clientes externos.</label>
+                <label><input type="radio" name="p37" value="d"> d) Solo a empleados del propio hotel.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se ofrece tanto a clientes alojados como a clientes externos.</div>
+        </div>
+
+        <!-- P38 -->
+        <div class="question" data-answer="b" id="q38">
+            <p>38. La relación entre F&B y Dirección está enfocada principalmente a:</p>
+            <div class="options">
+                <label><input type="radio" name="p38" value="a"> a) Recoger platos sucios.</label>
+                <label><input type="radio" name="p38" value="b"> b) Contratación de personal y asignación de presupuestos.</label>
+                <label><input type="radio" name="p38" value="c"> c) Reparar cisternas de baños.</label>
+                <label><input type="radio" name="p38" value="d"> d) Guiar las excursiones de los niños.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se relaciona con la contratación de personal y asignación de presupuestos.</div>
+        </div>
+
+        <!-- P39 -->
+        <div class="question" data-answer="b" id="q39">
+            <p>39. Recepción envía diariamente a F&B información relativa a:</p>
+            <div class="options">
+                <label><input type="radio" name="p39" value="a"> a) El inventario de herramientas de mantenimiento.</label>
+                <label><input type="radio" name="p39" value="b"> b) Clientes con atenciones especiales, previsiones de desayunos y grupos.</label>
+                <label><input type="radio" name="p39" value="c"> c) La previsión meteorológica semanal.</label>
+                <label><input type="radio" name="p39" value="d"> d) Los precios de la competencia.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Recepción informa a F&B sobre previsiones de desayunos, atenciones VIP y grupos.</div>
+        </div>
+
+        <!-- P40 -->
+        <div class="question" data-answer="b" id="q40">
+            <p>40. F&B entrega a Recepción para el cargo en la habitación del cliente:</p>
+            <div class="options">
+                <label><input type="radio" name="p40" value="a"> a) Las comandas no cobradas.</label>
+                <label><input type="radio" name="p40" value="b"> b) Los vales de consumo firmados por los clientes.</label>
+                <label><input type="radio" name="p40" value="c"> c) Los partes de averías resueltos.</label>
+                <label><input type="radio" name="p40" value="d"> d) El uniforme sucio.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> F&B pasa a Recepción los vales consumidos para cargarlos en la cuenta de la habitación.</div>
+        </div>
+
+        <!-- P41 -->
+        <div class="question" data-answer="b" id="q41">
+            <p>41. La comunicación diaria entre F&B y el departamento de pisos coordina:</p>
+            <div class="options">
+                <label><input type="radio" name="p41" value="a"> a) La fijación de precios del menú.</label>
+                <label><input type="radio" name="p41" value="b"> b) Limpieza de salones, recogida de bandejas de room service y lencería/uniformes.</label>
+                <label><input type="radio" name="p41" value="c"> c) La compra de vinos internacionales.</label>
+                <label><input type="radio" name="p41" value="d"> d) El filtrado de agua de la piscina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Coordinan la limpieza de salones, recogida de bandejas de room service y lencería/uniformes.</div>
+        </div>
+
+        <!-- P42 -->
+        <div class="question" data-answer="b" id="q42">
+            <p>42. El departamento encargado de suministrar los uniformes al personal de F&B es:</p>
+            <div class="options">
+                <label><input type="radio" name="p42" value="a"> a) Dirección.</label>
+                <label><input type="radio" name="p42" value="b"> b) Departamento de pisos.</label>
+                <label><input type="radio" name="p42" value="c"> c) Economato.</label>
+                <label><input type="radio" name="p42" value="d"> d) Recepción.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El departamento de pisos entrega los uniformes a todo el personal, incluido F&B.</div>
+        </div>
+
+        <!-- P43 -->
+        <div class="question" data-answer="c" id="q43">
+            <p>43. Ante una avería en cocina que suponga un peligro para el trabajador, el parte debe enviarse como:</p>
+            <div class="options">
+                <label><input type="radio" name="p43" value="a"> a) Ordinario.</label>
+                <label><input type="radio" name="p43" value="b"> b) Informativo.</label>
+                <label><input type="radio" name="p43" value="c"> c) Urgente.</label>
+                <label><input type="radio" name="p43" value="d"> d) Confidencial.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si hay peligro para el trabajador o impide trabajar, se tramita como urgente.</div>
+        </div>
+
+        <!-- P44 -->
+        <div class="question" data-answer="a" id="q44">
+            <p>44. ¿Qué relación tiene F&B con el departamento de ventas?</p>
+            <div class="options">
+                <label><input type="radio" name="p44" value="a"> a) Cocina debe conocer la previsión de ocupación para realizar los pedidos a tiempo.</label>
+                <label><input type="radio" name="p44" value="b"> b) Ventas cocina directamente en los banquetes.</label>
+                <label><input type="radio" name="p44" value="c"> c) F&B fija los salarios de los comerciales.</label>
+                <label><input type="radio" name="p44" value="d"> d) No existe ningún tipo de relación entre ellos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Cocina debe conocer la previsión de ocupación para realizar los pedidos de provisiones a tiempo.</div>
+        </div>
+
+        <!-- P45 -->
+        <div class="question" data-answer="b" id="q45">
+            <p>45. La liquidación diaria de caja de F&B se entrega a Recepción y posteriormente se analiza en:</p>
+            <div class="options">
+                <label><input type="radio" name="p45" value="a"> a) Mantenimiento.</label>
+                <label><input type="radio" name="p45" value="b"> b) Contabilidad.</label>
+                <label><input type="radio" name="p45" value="c"> c) Animación.</label>
+                <label><input type="radio" name="p45" value="d"> d) Jardines.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Contabilidad analiza la liquidación de caja diaria de F&B comparándola con años anteriores.</div>
+        </div>
+
+        <!-- P46 -->
+        <div class="question" data-answer="a" id="q46">
+            <p>46. El conjunto de servicios que ofrece un hotel para complementar la oferta básica de alojamiento y comida se llama:</p>
+            <div class="options">
+                <label><input type="radio" name="p46" value="a"> a) Equipamiento turístico.</label>
+                <label><input type="radio" name="p46" value="b"> b) Brigada de servicios.</label>
+                <label><input type="radio" name="p46" value="c"> c) Orden de compras.</label>
+                <label><input type="radio" name="p46" value="d"> d) Plan de seguridad.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Equipamiento turístico son los servicios complementarios a la oferta básica.</div>
+        </div>
+
+        <!-- P47 -->
+        <div class="question" data-answer="b" id="q47">
+            <p>47. ¿En qué tipo de establecimientos son más frecuentes las piscinas al aire libre?</p>
+            <div class="options">
+                <label><input type="radio" name="p47" value="a"> a) Solamente en albergues juveniles.</label>
+                <label><input type="radio" name="p47" value="b"> b) En hoteles vacacionales de sol y playa y de categoría superior a 3 estrellas.</label>
+                <label><input type="radio" name="p47" value="c"> c) En hoteles de 1 estrella de zona fría.</label>
+                <label><input type="radio" name="p47" value="d"> d) En moteles de carretera sin personal.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Son habituales en hoteles vacacionales de sol y playa y de categoría superior a 3 estrellas.</div>
+        </div>
+
+        <!-- P48 -->
+        <div class="question" data-answer="b" id="q48">
+            <p>48. En las piscinas donde la ley no exige socorrista, el hotel tiene la obligación de:</p>
+            <div class="options">
+                <label><input type="radio" name="p48" value="a"> a) Prohibir el baño a todos los clientes.</label>
+                <label><input type="radio" name="p48" value="b"> b) Informar de la ausencia de socorrista y de la obligación de acompañar a menores.</label>
+                <label><input type="radio" name="p48" value="c"> c) Vaciar la piscina durante el día.</label>
+                <label><input type="radio" name="p48" value="d"> d) Cobrar una entrada individual por baño.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Debe informar de la falta de socorrista y exigir la presencia de adultos con menores.</div>
+        </div>
+
+        <!-- P49 -->
+        <div class="question" data-answer="a" id="q49">
+            <p>49. El servicio de tumbonas para tomar el sol en la zona de piscina se conoce como:</p>
+            <div class="options">
+                <label><input type="radio" name="p49" value="a"> a) Solárium.</label>
+                <label><input type="radio" name="p49" value="b"> b) Jakuzzi.</label>
+                <label><input type="radio" name="p49" value="c"> c) Buffet frío.</label>
+                <label><input type="radio" name="p49" value="d"> d) Partida de exterior.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El área de tumbonas para tomar el sol se denomina solárium.</div>
+        </div>
+
+        <!-- P50 -->
+        <div class="question" data-answer="b" id="q50">
+            <p>50. Los hoteles de 4 estrellas o superiores suelen ofrecer a sus clientes gimnasio:</p>
+            <div class="options">
+                <label><input type="radio" name="p50" value="a"> a) Con un pago obligatorio por hora.</label>
+                <label><input type="radio" name="p50" value="b"> b) Sin coste adicional.</label>
+                <label><input type="radio" name="p50" value="c"> c) Reservado únicamente para atletas profesionales.</label>
+                <label><input type="radio" name="p50" value="d"> d) Exclusivamente en horario nocturno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En hoteles de 4* o más, el gimnasio suele ser gratuito para clientes.</div>
+        </div>
+
+        <!-- P51 -->
+        <div class="question" data-answer="a" id="q51">
+            <p>51. En la oferta turística deportiva al aire libre de los hoteles vacacionales podemos encontrar:</p>
+            <div class="options">
+                <label><input type="radio" name="p51" value="a"> a) Tenis, aquagym, golf y yoga.</label>
+                <label><input type="radio" name="p51" value="b"> b) Esquí alpino en la playa.</label>
+                <label><input type="radio" name="p51" value="c"> c) Patinaje sobre hielo sintético obligatorio.</label>
+                <label><input type="radio" name="p51" value="d"> d) Carreras de automovilismo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Tenis, aquagym, golf y yoga son actividades deportivas habituales.</div>
+        </div>
+
+        <!-- P52 -->
+        <div class="question" data-answer="b" id="q52">
+            <p>52. Las instalaciones de golf en un hotel especializado se consideran:</p>
+            <div class="options">
+                <label><input type="radio" name="p52" value="a"> a) Un complemento menor.</label>
+                <label><input type="radio" name="p52" value="b"> b) Parte de la oferta principal.</label>
+                <label><input type="radio" name="p52" value="c"> c) Un servicio gestionado por pisos.</label>
+                <label><input type="radio" name="p52" value="d"> d) Una instalación infantil.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El golf forma parte de la oferta principal del hotel para ese segmento de clientes.</div>
+        </div>
+
+        <!-- P53 -->
+        <div class="question" data-answer="b" id="q53">
+            <p>53. Para el cuidado de los jardines del hotel, el manual recomienda prioritariamente el uso de:</p>
+            <div class="options">
+                <label><input type="radio" name="p53" value="a"> a) Césped artificial sintético.</label>
+                <label><input type="radio" name="p53" value="b"> b) Plantas autóctonas.</label>
+                <label><input type="radio" name="p53" value="c"> c) Especies exóticas en peligro de extinción.</label>
+                <label><input type="radio" name="p53" value="d"> d) Flores de plástico reciclabling.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se recomienda siempre plantar especies autóctonas.</div>
+        </div>
+
+        <!-- P54 -->
+        <div class="question" data-answer="b" id="q54">
+            <p>54. El mantenimiento diario de los jardines debe realizarse por un:</p>
+            <div class="options">
+                <label><input type="radio" name="p54" value="a"> a) Recepcionista de turno.</label>
+                <label><input type="radio" name="p54" value="b"> b) Jardinero cualificado.</label>
+                <label><input type="radio" name="p54" value="c"> c) Camarero de rango.</label>
+                <label><input type="radio" name="p54" value="d"> d) Auxiliar de cocina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El cuidado de jardines lo realiza un jardinero capacitado.</div>
+        </div>
+
+        <!-- P55 -->
+        <div class="question" data-answer="b" id="q55">
+            <p>55. Los spas son establecimientos que ofrecen tratamientos de relajación cuya base es:</p>
+            <div class="options">
+                <label><input type="radio" name="p55" value="a"> a) El aire caliente de estufa.</label>
+                <label><input type="radio" name="p55" value="b"> b) El agua.</label>
+                <label><input type="radio" name="p55" value="c"> c) La electricidad estática.</label>
+                <label><input type="radio" name="p55" value="d"> d) El ejercicio aeróbico intensivo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los spas fundamentan sus tratamientos de relajación en el agua.</div>
+        </div>
+
+        <!-- P56 -->
+        <div class="question" data-answer="b" id="q56">
+            <p>56. La principal diferencia entre un balneario (estación termal) y un spa es que el balneario cuenta con:</p>
+            <div class="options">
+                <label><input type="radio" name="p56" value="a"> a) Música de discoteca.</label>
+                <label><input type="radio" name="p56" value="b"> b) Aguas con propiedades minero-medicinales de utilidad pública y servicios médicos.</label>
+                <label><input type="radio" name="p56" value="c"> c) Agua del grifo sin minerales.</label>
+                <label><input type="radio" name="p56" value="d"> d) Entrada exclusiva para niños.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El balneario tiene aguas minero-medicinales de utilidad pública y médico en plantilla.</div>
+        </div>
+
+        <!-- P57 -->
+        <div class="question" data-answer="b" id="q57">
+            <p>57. ¿Qué tipo de agua utilizan los spas para sus tratamientos de hidroterapia?</p>
+            <div class="options">
+                <label><input type="radio" name="p57" value="a"> a) Agua minero-medicinal declarada pública.</label>
+                <label><input type="radio" name="p57" value="b"> b) Agua del grifo.</label>
+                <label><input type="radio" name="p57" value="c"> c) Agua de mar no tratada.</label>
+                <label><input type="radio" name="p57" value="d"> d) Agua destilada embotellada.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los spas utilizan agua común del grifo para sus tratamientos.</div>
+        </div>
+
+        <!-- P58 -->
+        <div class="question" data-answer="b" id="q58">
+            <p>58. La combinación de hidroterapia con hidrología médica es propia de:</p>
+            <div class="options">
+                <label><input type="radio" name="p58" value="a"> a) Los spas urbanos.</label>
+                <label><input type="radio" name="p58" value="b"> b) Los balnearios.</label>
+                <label><input type="radio" name="p58" value="c"> c) Las piscinas olímpicas vacacionales.</label>
+                <label><input type="radio" name="p58" value="d"> d) Las saunas portátiles de habitación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los balnearios unen la hidroterapia a la hidrología médica.</div>
+        </div>
+
+        <!-- P59 -->
+        <div class="question" data-answer="a" id="q59">
+            <p>59. Entre los elementos habituales de un circuito de agua en un spa encontramos:</p>
+            <div class="options">
+                <label><input type="radio" name="p59" value="a"> a) Chorros a presión, sauna, baño turco, jacuzzi y fuente de hielo.</label>
+                <label><input type="radio" name="p59" value="b"> b) Toboganes gigantes y redes de voleibol.</label>
+                <label><input type="radio" name="p59" value="c"> c) Hornos de convección y parrillas.</label>
+                <label><input type="radio" name="p59" value="d"> d) Lavadoras industriales y secadoras.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Chorros, sauna, baño turco, jacuzzi y fuente de hielo integran los circuitos de spa.</div>
+        </div>
+
+        <!-- P60 -->
+        <div class="question" data-answer="a" id="q60">
+            <p>60. Aplicaciones como baños de barro, vinoterapia y parafango en el spa se clasifican como:</p>
+            <div class="options">
+                <label><input type="radio" name="p60" value="a"> a) Tratamientos de belleza.</label>
+                <label><input type="radio" name="p60" value="b"> b) Primeros auxilios obligatorios.</label>
+                <label><input type="radio" name="p60" value="c"> c) Servicios de economato.</label>
+                <label><input type="radio" name="p60" value="d"> d) Deportes acuáticos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Barrosa, vinoterapia y parafango son tratamientos de belleza del spa.</div>
+        </div>
+
+        <!-- P61 -->
+        <div class="question" data-answer="c" id="q61">
+            <p>61. El servicio de lavandería a clientes se ofrece normalmente en hoteles a partir de categoría de:</p>
+            <div class="options">
+                <label><input type="radio" name="p61" value="a"> a) 1 estrella.</label>
+                <label><input type="radio" name="p61" value="b"> b) 2 estrellas.</label>
+                <label><input type="radio" name="p61" value="c"> c) 3 estrellas.</label>
+                <label><input type="radio" name="p61" value="d"> d) 5 estrellas gran lujo únicamente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El servicio de lavandería a clientes se ofrece a partir de 3 estrellas.</div>
+        </div>
+
+        <!-- P62 -->
+        <div class="question" data-answer="a" id="q62">
+            <p>62. Para solicitar el lavado de ropa, el cliente coloca sus prendas en una bolsa blanca disponible en la habitación para que sea recogida por:</p>
+            <div class="options">
+                <label><input type="radio" name="p62" value="a"> a) El departamento de pisos.</label>
+                <label><input type="radio" name="p62" value="b"> b) El departamento de mantenimiento.</label>
+                <label><input type="radio" name="p62" value="c"> c) El botones nocturno.</label>
+                <label><input type="radio" name="p62" value="d"> d) El jefe de cocina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La camarera/departamento de pisos recoge la bolsa de ropa y la lleva a lavandería.</div>
+        </div>
+
+        <!-- P63 -->
+        <div class="question" data-answer="c" id="q63">
+            <p>63. El plazo de entrega habitual del servicio estándar de lavandería para clientes es de:</p>
+            <div class="options">
+                <label><input type="radio" name="p63" value="a"> a) 2 horas.</label>
+                <label><input type="radio" name="p63" value="b"> b) 12 horas.</label>
+                <label><input type="radio" name="p63" value="c"> c) 24 horas.</label>
+                <label><input type="radio" name="p63" value="d"> d) 72 horas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El plazo de entrega estándar es habitualmente de 24 horas.</div>
+        </div>
+
+        <!-- P64 -->
+        <div class="question" data-answer="b" id="q64">
+            <p>64. Un hotel que tiene externalizado el servicio de lavandería no puede ofrecer normalmente:</p>
+            <div class="options">
+                <label><input type="radio" name="p64" value="a"> a) Lavado de toallas del hotel.</label>
+                <label><input type="radio" name="p64" value="b"> b) Entrega urgente en menos de 24 horas.</label>
+                <label><input type="radio" name="p64" value="c"> c) Servicio de planchado.</label>
+                <label><input type="radio" name="p64" value="d"> d) Lista de precios en la habitación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si la lavandería está externalizada, no pueden garantizar entregas urgentes en menos de 24 horas.</div>
+        </div>
+
+        <!-- P65 -->
+        <div class="question" data-answer="b" id="q65">
+            <p>65. El pago del servicio de lavandería realizado por el cliente se tramite mediante cargo en:</p>
+            <div class="options">
+                <label><input type="radio" name="p65" value="a"> a) El economato.</label>
+                <label><input type="radio" name="p65" value="b"> b) La cuenta de la habitación en Recepción.</label>
+                <label><input type="radio" name="p65" value="c"> c) La caja del bar piscina.</label>
+                <label><input type="radio" name="p65" value="d"> d) El departamento de eventos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El importe de lavandería se pasa a Recepción para cargarlo a la habitación.</div>
+        </div>
+
+        <!-- P66 -->
+        <div class="question" data-answer="b" id="q66">
+            <p>66. ¿Qué duración media suele tener un congreso organizado en un hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p66" value="a"> a) 1 día.</label>
+                <label><input type="radio" name="p66" value="b"> b) 3 días.</label>
+                <label><input type="radio" name="p66" value="c"> c) 10 días.</label>
+                <label><input type="radio" name="p66" value="d"> d) 1 mes.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los congresos tienen una duración media de 3 días.</div>
+        </div>
+
+        <!-- P67 -->
+        <div class="question" data-answer="d" id="q67">
+            <p>67. La organización de un gran congreso puede llegar a requerir una planificación de hasta:</p>
+            <div class="options">
+                <label><input type="radio" name="p67" value="a"> a) Un par de días.</label>
+                <label><input type="radio" name="p67" value="b"> b) Una semana.</label>
+                <label><input type="radio" name="p67" value="c"> c) Un mes.</label>
+                <label><input type="radio" name="p67" value="d"> d) Un año.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La organización de un gran congreso puede durar hasta un año.</div>
+        </div>
+
+        <!-- P68 -->
+        <div class="question" data-answer="b" id="q68">
+            <p>68. Además del alquiler de salones, un congreso exige la contratación de:</p>
+            <div class="options">
+                <label><input type="radio" name="p68" value="a"> a) Clases de natación para todos los ponentes.</label>
+                <label><input type="radio" name="p68" value="b"> b) Reserva de habitaciones, regímenes alimenticios y agasajos (coffee break/almuerzos).</label>
+                <label><input type="radio" name="p68" value="c"> c) Pistas de tenis para torneos nocturnos.</label>
+                <label><input type="radio" name="p68" value="d"> d) Excursiones en barco obligatorias.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Conleva salones, habitaciones, comidas y servicios como el coffee break.</div>
+        </div>
+
+        <!-- P69 -->
+        <div class="question" data-answer="a" id="q69">
+            <p>69. Una convención se define conceptualmente como la reunión de:</p>
+            <div class="options">
+                <label><input type="radio" name="p69" value="a"> a) Miembros de una misma empresa.</label>
+                <label><input type="radio" name="p69" value="b"> b) Personas desconocidas con diferentes aficiones.</label>
+                <label><input type="radio" name="p69" value="c"> c) Médicos especialistas en hidroterapia.</label>
+                <label><input type="radio" name="p69" value="d"> d) Niños en campamentos de verano.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las convenciones reúnen al personal interno de una misma empresa.</div>
+        </div>
+
+        <!-- P70 -->
+        <div class="question" data-answer="b" id="q70">
+            <p>70. La diferencia clave entre congreso y convención es que el congreso reúne a personas con intereses comunes, lo que implica que el número de asistentes en el congreso sea:</p>
+            <div class="options">
+                <label><input type="radio" name="p70" value="a"> a) Mucho menor que en la convención.</label>
+                <label><input type="radio" name="p70" value="b"> b) Mucho mayor que en la convención.</label>
+                <label><input type="radio" name="p70" value="c"> c) Identico al de una reunión de vecinos.</label>
+                <label><input type="radio" name="p70" value="d"> d) Cero, ya que es virtual.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Un congreso reúne a personas de un sector/interés común, reuniendo un número mayor de asistentes que una convención.</div>
+        </div>
+
+        <!-- P71 -->
+        <div class="question" data-answer="b" id="q71">
+            <p>71. Las reuniones de trabajo cortas, informativas y de sencilla organización se catalogan como:</p>
+            <div class="options">
+                <label><input type="radio" name="p71" value="a"> a) Congresos internacionales.</label>
+                <label><input type="radio" name="p71" value="b"> b) Cursos y seminarios.</label>
+                <label><input type="radio" name="p71" value="c"> c) Convenciones anuales de ventas.</label>
+                <label><input type="radio" name="p71" value="d"> d) Banquetes nupciales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Cursos y seminarios son reuniones cortas, informativas y sencillas.</div>
+        </div>
+
+        <!-- P72 -->
+        <div class="question" data-answer="a" id="q72">
+            <p>72. En los grandes complejos turísticos, el conjunto de tiendas del hall puede ofrecer:</p>
+            <div class="options">
+                <label><input type="radio" name="p72" value="a"> a) Souvenirs, boutiques de ropa, prensa y peluquería.</label>
+                <label><input type="radio" name="p72" value="b"> b) Repuestos de maquinaria pesada.</label>
+                <label><input type="radio" name="p72" value="c"> c) Venta de inmuebles y pisos.</label>
+                <label><input type="radio" name="p72" value="d"> d) Productos químicos de limpieza industrial.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Tiendas de regalos, boutique, prensa y peluquería se ubican en el hall.</div>
+        </div>
+
+        <!-- P73 -->
+        <div class="question" data-answer="b" id="q73">
+            <p>73. En los hoteles vacacionales familiares, las actividades infantiles se organizan según:</p>
+            <div class="options">
+                <label><input type="radio" name="p73" value="a"> a) La altura del niño.</label>
+                <label><input type="radio" name="p73" value="b"> b) Rangos de edad.</label>
+                <label><input type="radio" name="p73" value="c"> c) El orden de llegada al hotel.</label>
+                <label><input type="radio" name="p73" value="d"> d) La categoría de la habitación reservada.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las actividades infantiles se diseñan por rangos de edad.</div>
+        </div>
+
+        <!-- P74 -->
+        <div class="question" data-answer="b" id="q74">
+            <p>74. El personal encargado de realizar las actividades infantiles en los hoteles vacacionales es:</p>
+            <div class="options">
+                <label><input type="radio" name="p74" value="a"> a) El equipo de socorristas.</label>
+                <label><input type="radio" name="p74" value="b"> b) Los animadores turísticos.</label>
+                <label><input type="radio" name="p74" value="c"> c) El personal de recepción.</label>
+                <label><input type="radio" name="p74" value="d"> d) La brigada de cocina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los animadores turísticos dirigen y desarrollan las actividades con los niños.</div>
+        </div>
+
+        <!-- P75 -->
+        <div class="question" data-answer="b" id="q75">
+            <p>75. Una buena gestión ambiental y sostenible de los recursos en el hotel permite a largo plazo:</p>
+            <div class="options">
+                <label><input type="radio" name="p75" value="a"> a) Aumentar los impuestos de la empresa.</label>
+                <label><input type="radio" name="p75" value="b"> b) Reducir costes y mejorar la imagen ante los clientes.</label>
+                <label><input type="radio" name="p75" value="c"> c) Prescindir del servicio de alojamiento.</label>
+                <label><input type="radio" name="p75" value="d"> d) Eliminar el personal de pisos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Reduce los costes de operación y mejora la valoración de marca del hotel.</div>
+        </div>
+
+        <!-- P76 -->
+        <div class="question" data-answer="b" id="q76">
+            <p>76. ¿Cuál es la energía más utilizada por los hoteles para casi todas sus actividades diarias actualmente?</p>
+            <div class="options">
+                <label><input type="radio" name="p76" value="a"> a) Energía eólica directa.</label>
+                <label><input type="radio" name="p76" value="b"> b) Energía eléctrica.</label>
+                <label><input type="radio" name="p76" value="c"> c) Energía de carbón sólido.</label>
+                <label><input type="radio" name="p76" value="d"> d) Energía geotérmica.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La energía eléctrica es la más utilizada en las operaciones diarias.</div>
+        </div>
+
+        <!-- P77 -->
+        <div class="question" data-answer="b" id="q77">
+            <p>77. La energía resultante de una diferencia de potencial entre dos puntos se llama:</p>
+            <div class="options">
+                <label><input type="radio" name="p77" value="a"> a) Energía térmica.</label>
+                <label><input type="radio" name="p77" value="b"> b) Energía eléctrica.</label>
+                <label><input type="radio" name="p77" value="c"> c) Energía hidráulica.</label>
+                <label><input type="radio" name="p77" value="d"> d) Energía solar.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La corriente eléctrica se genera por diferencia de potencial.</div>
+        </div>
+
+        <!-- P78 -->
+        <div class="question" data-answer="c" id="q78">
+            <p>78. La energía que se libera en forma de calor y que genera impacto ambiental al liberar CO2 en su combustión es la:</p>
+            <div class="options">
+                <label><input type="radio" name="p78" value="a"> a) Energía eólica.</label>
+                <label><input type="radio" name="p78" value="b"> b) Energía hidráulica.</label>
+                <label><input type="radio" name="p78" value="c"> c) Energía térmica.</label>
+                <label><input type="radio" name="p78" value="d"> d) Energía fotovoltaica.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La energía térmica proviene de la combustión, liberando calor y emisiones contaminantes.</div>
+        </div>
+
+        <!-- P79 -->
+        <div class="question" data-answer="b" id="q79">
+            <p>79. La energía eólica se obtiene del viento y actualmente se aprovecha para generar electricidad mediante:</p>
+            <div class="options">
+                <label><input type="radio" name="p79" value="a"> a) Calderas de gasóleo.</label>
+                <label><input type="radio" name="p79" value="b"> b) Aerogeneradores.</label>
+                <label><input type="radio" name="p79" value="c"> c) Paneles térmicos de cobre.</label>
+                <label><input type="radio" name="p79" value="d"> d) Turbinas de vapor de carbón.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La energía eólica aprovecha las corrientes de aire mediante aerogeneradores.</div>
+        </div>
+
+        <!-- P80 -->
+        <div class="question" data-answer="b" id="q80">
+            <p>80. La energía eólica se caracteriza por ser:</p>
+            <div class="options">
+                <label><input type="radio" name="p80" value="a"> a) Contaminante y escasa.</label>
+                <label><input type="radio" name="p80" value="b"> b) Abundante, renovable y limpia.</label>
+                <label><input type="radio" name="p80" value="c"> c) No renovable y muy peligrosa.</label>
+                <label><input type="radio" name="p80" value="d"> d) Exclusiva para la cocina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se define como abundante, renovable y limpia.</div>
+        </div>
+
+        <!-- P81 -->
+        <div class="question" data-answer="a" id="q81">
+            <p>81. La tecnología que transforma los rayos solares directamente en electricidad mediante placas se denomina:</p>
+            <div class="options">
+                <label><input type="radio" name="p81" value="a"> a) Solar fotovoltaica.</label>
+                <label><input type="radio" name="p81" value="b"> b) Geotérmica directa.</label>
+                <label><input type="radio" name="p81" value="c"> c) Hidráulica de marea.</label>
+                <label><input type="radio" name="p81" value="d"> d) Térmica de carbón.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La tecnología solar fotovoltaica transforma los rayos en electricidad.</div>
+        </div>
+
+        <!-- P82 -->
+        <div class="question" data-answer="c" id="q82">
+            <p>82. Según Greenpeace, para el año 2030 la energía solar fotovoltaica podría suministrar electricidad a:</p>
+            <div class="options">
+                <label><input type="radio" name="p82" value="a"> a) Un 10% de la población mundial.</label>
+                <label><input type="radio" name="p82" value="b"> b) La mitad de la población europea.</label>
+                <label><input type="radio" name="p82" value="c"> c) Dos tercios de la población mundial.</label>
+                <label><input type="radio" name="p82" value="d"> d) Toda la población de América del Sur.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Greenpeace estima que la fotovoltaica podrá abastecer a 2/3 de la población mundial en 2030.</div>
+        </div>
+
+        <!-- P83 -->
+        <div class="question" data-answer="b" id="q83">
+            <p>83. La energía hidráulica se obtiene del agua en movimiento de ríos y mareas ofreciendo un impacto ambiental:</p>
+            <div class="options">
+                <label><input type="radio" name="p83" value="a"> a) Extremadamente elevado.</label>
+                <label><input type="radio" name="p83" value="b"> b) Prácticamente nulo.</label>
+                <label><input type="radio" name="p83" value="c"> c) Peor que el del petróleo.</label>
+                <label><input type="radio" name="p83" value="d"> d) Irreversible.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La energía hidráulica produce un impacto ambiental prácticamente nulo.</div>
+        </div>
+
+        <!-- P84 -->
+        <div class="question" data-answer="c" id="q84">
+            <p>84. En la clasificación de los combustibles, la madera y el carbón son combustibles:</p>
+            <div class="options">
+                <label><input type="radio" name="p84" value="a"> a) Gaseosos.</label>
+                <label><input type="radio" name="p84" value="b"> b) Líquidos.</label>
+                <label><input type="radio" name="p84" value="c"> c) Sólidos.</label>
+                <label><input type="radio" name="p84" value="d"> d) Nucleares.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Madera y carbón son combustibles sólidos.</div>
+        </div>
+
+        <!-- P85 -->
+        <div class="question" data-answer="b" id="q85">
+            <p>85. Actualmente, el uso de combustibles sólidos en la hotelería tiende a:</p>
+            <div class="options">
+                <label><input type="radio" name="p85" value="a"> a) Multiplicarse.</label>
+                <label><input type="radio" name="p85" value="b"> b) Desaparecer.</label>
+                <label><input type="radio" name="p85" value="c"> c) Ser obligatorio por normativa.</label>
+                <label><input type="radio" name="p85" value="d"> d) Sustituir a la electricidad.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los combustibles sólidos tienden a desaparecer en la actualidad.</div>
+        </div>
+
+        <!-- P86 -->
+        <div class="question" data-answer="b" id="q86">
+            <p>86. ¿Cuál es el combustible líquido derivado del petróleo más utilizado?</p>
+            <div class="options">
+                <label><input type="radio" name="p86" value="a"> a) El queroseno.</label>
+                <label><input type="radio" name="p86" value="b"> b) La gasolina.</label>
+                <label><input type="radio" name="p86" value="c"> c) El alcohol de quemar.</label>
+                <label><input type="radio" name="p86" value="d"> d) El aceite mineral.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Entre los líquidos derivados del petróleo, la gasolina es la más utilizada.</div>
+        </div>
+
+        <!-- P87 -->
+        <div class="question" data-answer="a" id="q87">
+            <p>87. Dentro de los combustibles líquidos más comunes encontramos:</p>
+            <div class="options">
+                <label><input type="radio" name="p87" value="a"> a) Gasóleo, gasolina y queroseno.</label>
+                <label><input type="radio" name="p87" value="b"> b) Butano, propano y metano.</label>
+                <label><input type="radio" name="p87" value="c"> c) Madera, turba y carbón.</label>
+                <label><input type="radio" name="p87" value="d"> d) Hielo seco y nitrógeno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Gasóleo, gasolina y queroseno son los combustibles líquidos principales.</div>
+        </div>
+
+        <!-- P88 -->
+        <div class="question" data-answer="c" id="q88">
+            <p>88. El gas natural, el butano y el propano se clasifican como combustibles:</p>
+            <div class="options">
+                <label><input type="radio" name="p88" value="a"> a) Sólidos sintéticos.</label>
+                <label><input type="radio" name="p88" value="b"> b) Líquidos pesados.</label>
+                <label><input type="radio" name="p88" value="c"> c) Gaseosos.</label>
+                <label><input type="radio" name="p88" value="d"> d) Térmicos renovables.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Gas natural, propano y butano son combustibles gaseosos.</div>
+        </div>
+
+        <!-- P89 -->
+        <div class="question" data-answer="b" id="q89">
+            <p>89. El nivel de consumo de agua en un hotel depende de:</p>
+            <div class="options">
+                <label><input type="radio" name="p89" value="a"> a) La cantidad de ascensores del edificio.</label>
+                <label><input type="radio" name="p89" value="b"> b) El tipo de hotel y los servicios que ofrezca (ej. instalaciones de spa).</label>
+                <label><input type="radio" name="p89" value="c"> c) La marca de los uniformes.</label>
+                <label><input type="radio" name="p89" value="d"> d) El tipo de música de la discoteca.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El gasto de agua depende del tipo de hotel y servicios como piscinas o spas.</div>
+        </div>
+
+        <!-- P90 -->
+        <div class="question" data-answer="b" id="q90">
+            <p>90. La fuente de suministro de agua más habitual hoy en día en los hoteles procede de:</p>
+            <div class="options">
+                <label><input type="radio" name="p90" value="a"> a) Pozos propios sin legalizar.</label>
+                <label><input type="radio" name="p90" value="b"> b) Empresas suministradoras de agua.</label>
+                <label><input type="radio" name="p90" value="c"> c) Camiones cisterna diarios.</label>
+                <label><input type="radio" name="p90" value="d"> d) La recogida de rocío nocturno.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El agua proviene mayoritariamente de empresas suministradoras públicas/privadas.</div>
+        </div>
+
+        <!-- P91 -->
+        <div class="question" data-answer="b" id="q91">
+            <p>91. La iniciativa de los carteles de toallas en los baños persigue:</p>
+            <div class="options">
+                <label><input type="radio" name="p91" value="a"> a) Cobrar un extra por cada toalla usada.</label>
+                <label><input type="radio" name="p91" value="b"> b) Fomentar el ahorro de agua solicitando al cliente decidir si desea lavarlas (depositándolas en la bañera).</label>
+                <label><input type="radio" name="p91" value="c"> c) Reducir el tiempo de ducha a 2 minutos.</label>
+                <label><input type="radio" name="p91" value="d"> d) Evitar el uso de jabón.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los carteles buscan concienciar para reducir el lavado diario innecesario.</div>
+        </div>
+
+        <!-- P92 -->
+        <div class="question" data-answer="b" id="q92">
+            <p>92. Si en un hotel con cartel de sostenibilidad el cliente no deposita las toallas en la bañera, se entiende que:</p>
+            <div class="options">
+                <label><input type="radio" name="p92" value="a"> a) Desea que se las cambien todas.</label>
+                <label><input type="radio" name="p92" value="b"> b) No quiere que se las laven ese día.</label>
+                <label><input type="radio" name="p92" value="c"> c) Quiere abandonar el hotel.</label>
+                <label><input type="radio" name="p92" value="d"> d) Ha perdido la bolsa blanca de la lavandería.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si las toallas están colgadas y no en la bañera, se entiende que el cliente no desea lavarlas.</div>
+        </div>
+
+        <!-- P93 -->
+        <div class="question" data-answer="a" id="q93">
+            <p>93. ¿Qué departamento supervisa que la mercancía recibida en el almacén coincida con la solicitada y llegue en buenas condiciones?</p>
+            <div class="options">
+                <label><input type="radio" name="p93" value="a"> a) El economato.</label>
+                <label><input type="radio" name="p93" value="b"> b) El área de banquetes.</label>
+                <label><input type="radio" name="p93" value="c"> c) La recepción.</label>
+                <label><input type="radio" name="p93" value="d"> d) El bar piscina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El economato controla el recibo, calidad y almacén de víveres.</div>
+        </div>
+
+        <!-- P94 -->
+        <div class="question" data-answer="b" id="q94">
+            <p>94. El alquiler de salones y la celebración de banquetes representan una gran ventaja económica porque:</p>
+            <div class="options">
+                <label><input type="radio" name="p94" value="a"> a) Los invitados pagan entrada individual en puerta.</label>
+                <label><input type="radio" name="p94" value="b"> b) El precio y menú están cerrados de antemano reduciendo costes.</label>
+                <label><input type="radio" name="p94" value="c"> c) No se consume energía eléctrica durante los mismos.</label>
+                <label><input type="radio" name="p94" value="d"> d) Los elabora personal voluntario sin sueldo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Permite fijar precios cerrados con márgenes de costes calculados y menores.</div>
+        </div>
+
+        <!-- P95 -->
+        <div class="question" data-answer="b" id="q95">
+            <p>95. Un hotel de ciudad enfocado a negocios suele ofertar principalmente instalaciones para:</p>
+            <div class="options">
+                <label><input type="radio" name="p95" value="a"> a) Grandes parques acuáticos con toboganes.</label>
+                <label><input type="radio" name="p95" value="b"> b) Congresos, convenciones y actos empresariales.</label>
+                <label><input type="radio" name="p95" value="c"> c) Pistas de esquí cubiertas.</label>
+                <label><input type="radio" name="p95" value="d"> d) Zonas de acampada con tienda de campaña.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Un hotel urbano de negocios se equipa con salones para congresos y actos empresariales.</div>
+        </div>
+
+        <!-- P96 -->
+        <div class="question" data-answer="b" id="q96">
+            <p>96. ¿En qué lugar de la habitación suele encontrar el cliente la bolsa blanca y el listado de precios para el servicio de lavandería?</p>
+            <div class="options">
+                <label><input type="radio" name="p96" value="a"> a) Dentro del minibar.</label>
+                <label><input type="radio" name="p96" value="b"> b) En el armario / espacio de la habitación.</label>
+                <label><input type="radio" name="p96" value="c"> c) Colgada en la puerta exterior.</label>
+                <label><input type="radio" name="p96" value="d"> d) En el balcón.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La bolsa blanca y la hoja de precios se encuentran en la habitación del cliente (en el armario).</div>
+        </div>
+
+        <!-- P97 -->
+        <div class="question" data-answer="b" id="q97">
+            <p>97. Los masajes aplicados en el spa utilizan aceites con la finalidad de:</p>
+            <div class="options">
+                <label><input type="radio" name="p97" value="a"> a) Aumentar la temperatura del agua.</label>
+                <label><input type="radio" name="p97" value="b"> b) Hidratar y relajar la piel.</label>
+                <label><input type="radio" name="p97" value="c"> c) Desinfectar las toallas.</label>
+                <label><input type="radio" name="p97" value="d"> d) Limpiar las moquetas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se emplean aceites para hidratar y relajar la piel.</div>
+        </div>
+
+        <!-- P98 -->
+        <div class="question" data-answer="b" id="q98">
+            <p>98. ¿Qué área de F&B se encarga expresamente de coordinar el servicio de comida servido en las habitaciones?</p>
+            <div class="options">
+                <label><input type="radio" name="p98" value="a"> a) Economato.</label>
+                <label><input type="radio" name="p98" value="b"> b) Room service.</label>
+                <label><input type="radio" name="p98" value="c"> c) Bar principal.</label>
+                <label><input type="radio" name="p98" value="d"> d) Kiosco-bar.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El room service realiza el servicio de alimentos directo a las habitaciones.</div>
+        </div>
+
+        <!-- P99 -->
+        <div class="question" data-answer="b" id="q99">
+            <p>99. El jefe de cocina es el responsable directo de:</p>
+            <div class="options">
+                <label><input type="radio" name="p99" value="a"> a) Contratar al personal de recepción.</label>
+                <label><input type="radio" name="p99" value="b"> b) Coordinar el trabajo en cocina y sacarlo adelante con rapidez y calidad.</label>
+                <label><input type="radio" name="p99" value="c"> c) Limpiar las habitaciones de los clientes VIP.</label>
+                <label><input type="radio" name="p99" value="d"> d) Revisar los motores del ascensor.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El jefe de cocina coordina y asegura la elaboración rápida y de calidad de los platos.</div>
+        </div>
+
+        <!-- P100 -->
+        <div class="question" data-answer="b" id="q100">
+            <p>100. En resumen, las instalaciones complementarias de un hotel aportan:</p>
+            <div class="options">
+                <label><input type="radio" name="p100" value="a"> a) Únicamente gastos sin beneficio alguno.</label>
+                <label><input type="radio" name="p100" value="b"> b) Ingresos extras, un valor añadido para el cliente y diferenciación frente a la competencia.</label>
+                <label><input type="radio" name="p100" value="c"> c) Pérdidas financieras obligatorias por ley.</label>
+                <label><input type="radio" name="p100" value="d"> d) La sustitución total del servicio de alojamiento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las instalaciones complementarias aportan ingresos, diferenciación competitiva y satisfacción al cliente.</div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="corregirExamen()">Corregir Examen</button>
+            <button type="button" class="btn-reset" onclick="reiniciarExamen()">Reiniciar Test</button>
+        </div>
+    </form>
+
+    <div id="resultado">
+        <h3>Resultado del Simulacro</h3>
+        <p id="textoNota" style="font-size: 20px; font-weight: bold;"></p>
+        <p id="tiempoInvertido" style="font-size: 16px; margin: 5px 0; color: #00796b;"></p>
+        <div class="stats-grid">
+            <div class="stat-item stat-aciertos">Aciertos<span id="numAciertos">0</span></div>
+            <div class="stat-item stat-fallos">Fallos<span id="numFallos">0</span></div>
+            <div class="stat-item stat-blanco">Sin responder<span id="numBlanco">0</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let segundosTotales = 0;
+    let intervaloCronometro = setInterval(actualizarCronometro, 1000);
+    let examenTerminado = false;
+
+    function actualizarCronometro() {
+        if (!examenTerminado) {
+            segundosTotales++;
+            let minutos = Math.floor(segundosTotales / 60);
+            let segundos = segundosTotales % 60;
+            let minFormat = minutos < 10 ? '0' + minutos : minutos;
+            let segFormat = segundos < 10 ? '0' + segundos : segundos;
+            document.getElementById('cronometro').innerText = `⏱️ ${minFormat}:${segFormat}`;
+        }
+    }
+
+    function corregirExamen() {
+        if (examenTerminado) return;
+        examenTerminado = true;
+
+        const questions = document.querySelectorAll('.question');
+        let aciertos = 0;
+        let fallos = 0;
+        let sinResponder = 0;
+        let total = questions.length;
+
+        questions.forEach((q, index) => {
+            const correctAnswer = q.getAttribute('data-answer');
+            const selectedOption = q.querySelector(`input[name="p${index + 1}"]:checked`);
+            const justificacionDiv = q.querySelector('.justificacion');
+            
+            justificacionDiv.style.display = 'block';
+
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswer) {
+                    aciertos++;
+                    q.classList.remove('incorrect');
+                    q.classList.add('correct');
+                } else {
+                    fallos++;
+                    q.classList.remove('correct');
+                    q.classList.add('incorrect');
+                }
+            } else {
+                sinResponder++;
+                q.classList.remove('correct');
+                q.classList.add('incorrect');
+            }
+        });
+
+        const notaFinal = ((aciertos / total) * 10).toFixed(2);
+        
+        let minutos = Math.floor(segundosTotales / 60);
+        let segundos = segundosTotales % 60;
+        let tiempoTexto = minutos > 0 ? `${minutos} minutos y ${segundos} segundos` : `${segundos} segundos`;
+
+        document.getElementById('textoNota').innerText = `Nota Final: ${notaFinal} / 10`;
+        document.getElementById('tiempoInvertido').innerText = `Tiempo empleado: ${tiempoTexto}`;
+        document.getElementById('numAciertos').innerText = aciertos;
+        document.getElementById('numFallos').innerText = fallos;
+        document.getElementById('numBlanco').innerText = sinResponder;
+        
+        const resultadoDiv = document.getElementById('resultado');
+        resultadoDiv.style.display = 'block';
+        resultadoDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarExamen() {
+        document.getElementById('quizForm').reset();
+        
+        const questions = document.querySelectorAll('.question');
+        questions.forEach(q => {
+            q.classList.remove('correct', 'incorrect');
+            const justificacionDiv = q.querySelector('.justificacion');
+            justificacionDiv.style.display = 'none';
+        });
+
+        document.getElementById('resultado').style.display = 'none';
+
+        segundosTotales = 0;
+        examenTerminado = false;
+        document.getElementById('cronometro').innerText = `⏱️ 00:00`;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
